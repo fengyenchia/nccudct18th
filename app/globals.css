@@ -1,43 +1,153 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Poppins:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+@import "@vp-tw/taipei-sans-tc";
+@import "@vp-tw/taipei-sans-tc/dist/Bold/TaipeiSansTCBeta-Bold.css";
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Helvetica Now Display";
-  src: url("/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Now Display";
-  src: url("/fonts/HelveticaNowDisplay-Bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: #0a0a0a;
+  --color-white: #fafafa;
+  --color-gray: #a8a8a8;
+  --color-brand-primary: #37cc3e;
+  --color-brand-secondary: #aaed40;
+  --color-brand-tertiary: #c83839;
+  --color-home-background: #07170f;
+
+  --font-size-page-title: 36px;
+  --font-size-section-title: 28px;
+  --font-size-subheading: 24px;
+  --font-size-supporting: 20px;
+  --font-size-body: 20px;
+  --line-height-title: 1.3;
+  --line-height-body: 1.5;
+  
+
+  /* 這裡是 CSS 自訂屬性--------------------------------------------------------------------------　 */
+  
+  /* 響應式版面
+     px-(--layout-page-inset)（左右留白）、gap-(--layout-section-gap)（段落間距）
+     max-w-(--layout-content-max)（內容最大寬度）、max-w-(--layout-reading-max)（正文最大寬度） 
+  */ 
+  --layout-page-inset: 28px;
+  --layout-section-gap: 36px;
+  --layout-content-max: 560px;
+  --layout-reading-max: 560px;
+
+  --stroke-control: 1px; /* 感覺不用，預設 1px */
+  --stroke-focus: 2px;
+
+  /* Icon: 選單開關操作區至少 44×44px；min-h-(--size-control-min) min-w-(--size-control-min) */
+  --size-control-min: 44px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-background);
+  --color-white: var(--color-white);
+  --color-gray: var(--color-gray);
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-brand-tertiary: var(--color-brand-tertiary);
+  --color-home-background: var(--color-home-background);
+
+  --font-sans: "Inter", "Taipei Sans TC", sans-serif;
+
+  /* 固定間距：gap-xl、p-2xl */
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 12px;
+  --spacing-l: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 36px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 96px;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --layout-page-inset: 32px;
+    --layout-section-gap: 48px;
+    --layout-content-max: 960px;
+    --layout-reading-max: 700px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1024px) {
+  :root {
+    --layout-page-inset: 40px;
+    --layout-section-gap: 64px;
+    --layout-content-max: 1360px;
+    --layout-reading-max: 840px;
+    --font-size-body: 24px;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-white);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: var(--stroke-focus) solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 各頁面的主內容最外層都放：左右留白、內容最大寬度和置中都設定好了 */
+  .page-container {
+    width: 100%;
+    max-width: calc(var(--layout-content-max) + 2 * var(--layout-page-inset));
+    margin-inline: auto;
+    padding-inline: var(--layout-page-inset);
+  }
+
+  /* Title 1：頁面主標與大型章節標題 */
+  .text-page-title {
+    font-size: var(--font-size-page-title);
+    font-weight: 700;
+    line-height: var(--line-height-title);
+  }
+
+  /* Title 2：頁面內主要段落標題 */
+  .text-section-title {
+    font-size: var(--font-size-section-title);
+    font-weight: 700;
+    line-height: var(--line-height-title);
+  }
+
+  /* Title 3：次級內容區塊小標 */
+  .text-subheading {
+    font-size: var(--font-size-subheading);
+    font-weight: 700;
+    line-height: var(--line-height-title);
+  }
+
+  /* Title 4：Header 導覽項目、Footer 小標題 */
+  .text-supporting-title {
+    font-size: var(--font-size-supporting);
+    font-weight: 700;
+    line-height: var(--line-height-title);
+  }
+
+  /* Text 1：展覽介紹、作品說明等正文 */
+  .text-body {
+    font-size: var(--font-size-body);
+    font-weight: 400;
+    line-height: var(--line-height-body);
+  }
+
+  /* Text 2：輔助資訊、頁尾連結 */
+  .text-supporting {
+    font-size: var(--font-size-supporting);
+    font-weight: 400;
+    line-height: var(--line-height-body);
+  }
 }
