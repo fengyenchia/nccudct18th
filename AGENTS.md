@@ -10,6 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - **基礎：** Next.js＋TypeScript＋Tailwind CSS＋pnpm
 - **功能圖示：** [Lucide Icons](https://lucide.dev/icons/) -- 已安裝
+- **HTTP Client：** [Axios](https://axios.rest/pages/getting-started/first-steps.html#using-pnpm) -- 還沒安裝
 - **動畫：** [Motion](https://motion.dev/docs/react)（若需要）
 - **互動元件：** [shadcn/ui（若需要）](https://ui.shadcn.com/docs/components)
 

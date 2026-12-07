@@ -24,9 +24,10 @@ export function BackLink({ href }: BackLinkProps) {
       href={href}
       aria-label="返回"
       onNavigate={handleBackNavigation}
-      className="inline-flex min-h-(--size-control-min) min-w-(--size-control-min) items-center justify-center"
+      className="inline-flex gap-s min-h-(--size-control-min) min-w-(--size-control-min) items-center justify-center"
     >
       <ArrowLeft size={24} aria-hidden="true" />
+      <p className="text-body">返回</p>
     </Link>
   );
 }
