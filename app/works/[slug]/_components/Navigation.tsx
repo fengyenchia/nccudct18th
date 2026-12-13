@@ -10,7 +10,7 @@ const works = [
 
 export function Navigation({ activeSlug }: { activeSlug?: string }) {
   return (
-    <nav aria-label="作品導覽" className="flex flex-col items-start gap-s text-page-title">
+    <nav aria-label="作品導覽" className="flex flex-col items-start gap-s text-page-title lg:shrink-0 lg:whitespace-nowrap">
       {works.map(({ slug, name }) => {
         const isActive = slug === activeSlug;
 
