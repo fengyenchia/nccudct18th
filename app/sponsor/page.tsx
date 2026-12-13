@@ -10,18 +10,18 @@ export default function sponsor() {
           title="協辦單位"
           logoNames={["單位名稱", "單位名稱", "單位名稱"]}
           logoImages={[
-            "/images/sponsor/co-organizer/a.png",
-            "/images/sponsor/co-organizer/a.png",
-            "/images/sponsor/co-organizer/a.png",
+            "/pictures/主視覺.webp",
+            "/pictures/主視覺.webp",
+            "/pictures/主視覺.webp",
           ]}
         />
         <PartnerLogos
           title="贊助商"
           logoNames={["贊助商名稱", "贊助商名稱", "贊助商名稱"]}
           logoImages={[
-            "/images/sponsor/sponsors/a.png",
-            "/images/sponsor/sponsors/a.png",
-            "/images/sponsor/sponsors/a.png",
+            "/pictures/主視覺.webp",
+            "/pictures/主視覺.webp",
+            "/pictures/主視覺.webp"
           ]}
         />
         <div className="flex flex-col items-start gap-xl">

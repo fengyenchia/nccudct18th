@@ -45,7 +45,7 @@ export function PartnerLogos({
             width={416}
             height={180}
             sizes="(min-width: 1024px) 416px, 334px"
-            className="w-full aspect-416/180 object-fill"
+            className="w-full aspect-416/180 object-fill bg-white"
           />
           <span className="text-body">{name}</span>
         </div>
