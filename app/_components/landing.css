@@ -1,0 +1,222 @@
+#inter-face-signal {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+.ifs-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+.ifs-design-texture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: calc(1 - 0.32 * var(--ifs-reading, 0));
+}
+.ifs-background-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ifs-intro-track {
+  position: relative;
+}
+.ifs-intro-scene {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  height: 100dvh;
+}
+.ifs-stage {
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y;
+  height: 100dvh;
+}
+.ifs-world {
+  position: absolute;
+  overflow: visible;
+  width: 1024px;
+  height: 600px;
+  transform-origin: top left;
+  isolation: isolate;
+}
+.ifs-word,
+.ifs-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ifs-noise {
+  z-index: 0;
+  opacity: 0.35;
+}
+.ifs-noise span {
+  position: absolute;
+  color: var(--color-brand-primary);
+  font:
+    400 20px/1.2 "Courier New",
+    monospace;
+  mix-blend-mode: screen;
+}
+.ifs-word {
+  z-index: 1;
+}
+#inter-face-signal .ifs-manifesto {
+  --manifesto-gap: clamp(24px, 2.7vw, 44px);
+  position: relative;
+  padding: clamp(48px, 7vw, 110px) 0 clamp(72px, 11vw, 154px);
+}
+#inter-face-signal .ifs-manifesto-copy {
+  width: min(80%, 1152px);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--manifesto-gap);
+  text-align: center;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+#inter-face-signal .ifs-manifesto-paragraph {
+  margin: 0;
+  text-wrap: balance;
+}
+#inter-face-signal .ifs-manifesto.is-scrubbed {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+}
+#inter-face-signal .ifs-manifesto.is-scrubbed .ifs-manifesto-copy {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+#inter-face-signal .ifs-manifesto.is-scrubbed .ifs-manifesto-paragraph {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  visibility: hidden;
+}
+#inter-face-signal .ifs-manifesto.has-scroll-fill .ifs-manifesto-paragraph {
+  color: var(--color-gray);
+}
+#inter-face-signal .ifs-manifesto-glyph.is-filled {
+  color: var(--color-white);
+}
+#inter-face-signal .ifs-manifesto-latin {
+  white-space: nowrap;
+}
+#inter-face-signal .ifs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#inter-face-signal .ifs-word-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+#inter-face-signal .ifs-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 97.756944% 97.753906% at 50% 2.246094%,
+    transparent 62.669%,
+    var(--color-background) 93.234%
+  );
+}
+@media (max-width: 640px) {
+  #inter-face-signal .ifs-manifesto-copy {
+    width: 88%;
+  }
+}
+.ifs-scroll-cue {
+  position: fixed;
+  z-index: 4;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 52px;
+  animation: show 0.35s ease-out;
+}
+.ifs-scroll-cue path {
+  animation: scroll-cue 2.1s ease-in-out infinite;
+}
+.ifs-scroll-cue path + path {
+  animation-delay: 0.14s;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes scroll-cue {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ifs-scroll-cue,
+  .ifs-scroll-cue path {
+    animation: none;
+  }
+}
+.has-scrubbed-manifesto .ifs-info-frame {
+  margin-top: calc(-1 * (var(--scene-height) + var(--entrance)));
+}
+.has-scrubbed-manifesto .ifs-info-frame::after {
+  content: "";
+  display: block;
+  height: var(--entrance);
+}
+.has-scrubbed-manifesto .ifs-info-page {
+  position: sticky;
+  top: 0;
+}
+.ifs-info-page {
+  --info-header-height: 134px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100dvh;
+}
+.ifs-info-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.ifs-info-header.is-pinned {
+  transition: transform 0.28s cubic-bezier(0.22, 0.7, 0.24, 1);
+}
+.ifs-info-header.is-hidden:not(:has(:focus-visible)) {
+  transform: translateY(-102%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ifs-info-header.is-pinned {
+    transition: none;
+  }
+}
+
+.ifs-venue {
+  display: grid;
+  place-items: center;
+  height: max(240px, calc(100dvh - var(--info-header-height)));
+}
