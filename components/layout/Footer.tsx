@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ICON_SIZE, SUPPORT_HREF } from './site-config';
+import FooterDotMatrix from './FooterDotMatrix';
 
 type FooterLink = { label: string; href: string; external?: boolean; arrow?: boolean };
 type FooterColumn = { title: string; links: FooterLink[] };
@@ -14,7 +15,7 @@ const SOCIAL = {
   email: 'mailto:hello@example.com',
 };
 
-const EXHIBITION_INFO = ['2027 年 5 月 21 日至 24 日', '每日 10:00 - 17:00，假日至 18:00'];
+const EXHIBITION_INFO = ['展覽期間｜2027 年 5 月 21 日至 24 日', '開放時間｜每日 10:00 - 17:00，假日至 18:00'];
 
 // TODO：href 請依實際路由調整
 const COLUMNS: FooterColumn[] = [
@@ -85,10 +86,13 @@ export default function Footer() {
       <div className="page-container flex flex-col gap-xl py-l lg:grid lg:grid-cols-[1fr_repeat(4,minmax(0,200px))] lg:pb-3xl">
         {/* 展覽資訊 + 聯絡方式 */}
         <section aria-label="展覽資訊" className="flex flex-col gap-xl">
-          <Link href="/" aria-label="interface 首頁" className="inline-flex w-fit">
-            {/* TODO：替換成實際字標檔案；width / height 請填檔案原始尺寸 */}
-            <Image src="/images/logo.svg" alt="interface" width={218} height={60} />
-          </Link>
+          {/* 展覽名稱*/}
+          <p className="text-supporting-title">
+            政大數位內容第十八屆畢展
+            <br />
+            <br />
+            2027 第 46 屆新一代設計展
+          </p>
 
           <ul className="flex flex-col gap-m">
             {EXHIBITION_INFO.map((line) => (
@@ -146,6 +150,9 @@ export default function Footer() {
           </nav>
         ))}
       </div>
+
+      {/* 最底部點陣字標：滿版寬度，不套左右留白 */}
+      <FooterDotMatrix />
     </footer>
   );
 }
