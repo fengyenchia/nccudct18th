@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;700&display=swap");
 @import "@vp-tw/taipei-sans-tc";
 @import "@vp-tw/taipei-sans-tc/dist/Bold/TaipeiSansTCBeta-Bold.css";
 @import "tailwindcss";
@@ -48,7 +48,7 @@
   --color-brand-tertiary: var(--color-brand-tertiary);
   --color-home-background: var(--color-home-background);
 
-  --font-sans: "Inter", "Taipei Sans TC", sans-serif;
+  --font-sans: "Martian Mono", "Taipei Sans TC", sans-serif;
 
   /* 固定間距：gap-xl、p-2xl */
   --spacing-xs: 4px;
