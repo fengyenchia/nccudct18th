@@ -19,14 +19,13 @@
   --font-size-body: 20px;
   --line-height-title: 1.3;
   --line-height-body: 1.5;
-  
 
   /* 這裡是 CSS 自訂屬性--------------------------------------------------------------------------　 */
-  
+
   /* 響應式版面
      px-(--layout-page-inset)（左右留白）、gap-(--layout-section-gap)（段落間距）
      max-w-(--layout-content-max)（內容最大寬度）、max-w-(--layout-reading-max)（正文最大寬度） 
-  */ 
+  */
   --layout-page-inset: 28px;
   --layout-section-gap: 36px;
   --layout-content-max: 560px;
@@ -107,6 +106,15 @@
     max-width: calc(var(--layout-content-max) + 2 * var(--layout-page-inset));
     margin-inline: auto;
     padding-inline: var(--layout-page-inset);
+  }
+
+  .site-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/landing/background/landing-background.png") center / cover
+      no-repeat;
   }
 
   /* Title 1：頁面主標與大型章節標題 */

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import SiteChrome from '@/components/layout/SiteChrome';
-
-
+import SiteChrome from "@/components/layout/SiteChrome";
 
 export const metadata: Metadata = {
   title: "NCCU DCT 18th",
@@ -12,9 +10,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-TW" className="h-full antialiased">
-      {/* <body className="min-h-full flex flex-col">{children}</body> */}
       <body className="min-h-full flex flex-col">
-        <SiteChrome>{children}</SiteChrome>
+        <div aria-hidden="true" className="site-background" />
+        <div className="relative z-0 flex min-h-full flex-1 flex-col">
+          <SiteChrome>{children}</SiteChrome>
+        </div>
       </body>
     </html>
   );

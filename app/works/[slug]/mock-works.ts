@@ -11,7 +11,8 @@ export const mockWorks: Work[] = [
     slug: "1",
     title: "Before Answer",
     image: "/pictures/主視覺.webp",
-    description: "第一組的介紹文字。",
+    description:
+      "當你向 AI 提出問題，從按下送出到答案出現的短短幾秒鐘，究竟發生了什麼？本作透過影像、感測與互動裝置，將生成式 AI 背後難以察覺的運算過程轉化為可感知的體驗。當冰冷的數學運算化為流暢、彷彿具有思想的語言，我們該如何理解 AI 的「思考」？",
     galleryImages: [
       "/pictures/主視覺.webp",
       "/pictures/主視覺.webp",
