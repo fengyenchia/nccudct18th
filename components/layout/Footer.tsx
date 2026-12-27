@@ -22,7 +22,6 @@ const EXHIBITION_INFO = [
 
 // 依設計圖的欄位順序與內容。TODO：href 請依實際路由調整
 const COLUMNS: FooterColumn[] = [
-  
   {
     title: '系列作品',
     links: [{ label: '3D 展場', href: '/works#venue' },],
@@ -30,8 +29,8 @@ const COLUMNS: FooterColumn[] = [
   {
     title: '展覽資訊',
     links: [
-      { label: '展覽資訊', href: '/exhibition#info' },
-      { label: '交通資訊', href: '/exhibition#transport' },
+      { label: '展覽資訊', href: '/info#info' },
+      { label: '交通資訊', href: '/info#transport' },
     ],
   },
   {
@@ -69,7 +68,7 @@ const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const;
  * - flex-direction: column; align-items: flex-start → flex flex-col items-start
  * - padding 36px 40px 0px → 上 lg:pt-3xl（global.css 的 3xl = 36px）、左右 page-container、下 0
  * - gap: 24px → gap-xl
- * - background: #0A0A0A → bg-background
+ * - 背景：public/footer/gradient.png 鋪滿 Footer，頂端 96px 漸層淡入，取代原本的 color/background 黑底
  * - isolation: isolate → isolate
  *
  * 左欄（依設計圖量測）
@@ -87,7 +86,17 @@ const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const;
  */
 export default function Footer() {
   return (
-    <footer className="isolate flex flex-col items-start gap-xl bg-background pt-l text-white lg:pt-3xl">
+    <footer className="relative isolate flex flex-col items-start gap-xl pt-l text-white lg:pt-3xl">
+      {/*
+        背景圖層：public/footer/gradient.png 鋪滿 Footer。
+        頂端用遮罩淡入（透明到不透明，長度 96px，等於 spacing/6xl），
+        避免和上方頁面的黑色之間出現硬邊。
+      */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/footer/gradient.png')] bg-cover bg-top bg-no-repeat [mask-image:linear-gradient(to_bottom,transparent,black_96px)]"
+      />
+
       {/*
         資訊區疊在點陣字標上方（relative z-10）。
         外框本身不攔截滑鼠（pointer-events-none），只有文字區塊可點，
