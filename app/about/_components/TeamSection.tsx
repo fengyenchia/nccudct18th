@@ -63,7 +63,6 @@ export function TeamSection() {
               activeId={activeTeamId}
               ariaLabel="團隊組別"
               onSelect={setActiveTeamId}
-              mobileActiveTextClassName="text-subheading"
             />
           </div>
 
