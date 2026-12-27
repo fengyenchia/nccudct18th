@@ -25,7 +25,7 @@ const COLUMNS: FooterColumn[] = [
   
   {
     title: '系列作品',
-    links: [{ label: '3D 展場', href: '/works#venue' }],
+    links: [{ label: '3D 展場', href: '/works#venue' },],
   },
   {
     title: '展覽資訊',
