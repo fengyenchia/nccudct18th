@@ -10,18 +10,6 @@
   z-index: -2;
   pointer-events: none;
 }
-.ifs-design-texture {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  opacity: calc(1 - 0.32 * var(--ifs-reading, 0));
-}
-.ifs-background-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .ifs-intro-track {
   position: relative;
 }

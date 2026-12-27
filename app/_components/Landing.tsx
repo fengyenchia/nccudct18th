@@ -10,19 +10,7 @@ import "./landing.css";
 function LandingIntro() {
   return (
     <>
-      <div className="ifs-background bg-home-background" aria-hidden="true">
-        <div className="ifs-design-texture" data-node-id="419:454">
-          <video
-            className="ifs-background-video"
-            src="/landing/background/landing-background.webm"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
-        </div>
-      </div>
+      <div className="ifs-background" aria-hidden="true" />
       <div
         className="ifs-stage"
         role="region"
