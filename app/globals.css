@@ -99,6 +99,48 @@
   }
 }
 
+/* Title 1：頁面主標與大型章節標題 */
+@utility text-page-title {
+  font-size: var(--font-size-page-title);
+  font-weight: 700;
+  line-height: var(--line-height-title);
+}
+
+/* Title 2：頁面內主要段落標題 */
+@utility text-section-title {
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  line-height: var(--line-height-title);
+}
+
+/* Title 3：次級內容區塊小標 */
+@utility text-subheading {
+  font-size: var(--font-size-subheading);
+  font-weight: 700;
+  line-height: var(--line-height-title);
+}
+
+/* Title 4：Header 導覽項目、Footer 小標題 */
+@utility text-supporting-title {
+  font-size: var(--font-size-supporting);
+  font-weight: 700;
+  line-height: var(--line-height-title);
+}
+
+/* Text 1：展覽介紹、作品說明等正文 */
+@utility text-body {
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+}
+
+/* Text 2：輔助資訊、頁尾連結 */
+@utility text-supporting {
+  font-size: var(--font-size-supporting);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+}
+
 @layer components {
   /* 各頁面的主內容最外層都放：左右留白、內容最大寬度和置中都設定好了 */
   .page-container {
@@ -115,47 +157,5 @@
     pointer-events: none;
     background: url("/landing/background/landing-background.png") center / cover
       no-repeat;
-  }
-
-  /* Title 1：頁面主標與大型章節標題 */
-  .text-page-title {
-    font-size: var(--font-size-page-title);
-    font-weight: 700;
-    line-height: var(--line-height-title);
-  }
-
-  /* Title 2：頁面內主要段落標題 */
-  .text-section-title {
-    font-size: var(--font-size-section-title);
-    font-weight: 700;
-    line-height: var(--line-height-title);
-  }
-
-  /* Title 3：次級內容區塊小標 */
-  .text-subheading {
-    font-size: var(--font-size-subheading);
-    font-weight: 700;
-    line-height: var(--line-height-title);
-  }
-
-  /* Title 4：Header 導覽項目、Footer 小標題 */
-  .text-supporting-title {
-    font-size: var(--font-size-supporting);
-    font-weight: 700;
-    line-height: var(--line-height-title);
-  }
-
-  /* Text 1：展覽介紹、作品說明等正文 */
-  .text-body {
-    font-size: var(--font-size-body);
-    font-weight: 400;
-    line-height: var(--line-height-body);
-  }
-
-  /* Text 2：輔助資訊、頁尾連結 */
-  .text-supporting {
-    font-size: var(--font-size-supporting);
-    font-weight: 400;
-    line-height: var(--line-height-body);
   }
 }

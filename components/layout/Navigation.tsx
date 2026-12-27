@@ -13,6 +13,7 @@ type NavigationProps = {
   activeId?: string;
   ariaLabel: string;
   onSelect?: (id: string) => void;
+  mobileActiveTextClassName?: "text-supporting-title" | "text-subheading";
 };
 
 export function Navigation({
@@ -20,6 +21,7 @@ export function Navigation({
   activeId,
   ariaLabel,
   onSelect,
+  mobileActiveTextClassName = "text-supporting-title",
 }: NavigationProps) {
   const renderItem = (
     item: NavigationItem,
@@ -27,7 +29,8 @@ export function Navigation({
     desktop: boolean,
   ) => {
     const isActive = item.id === activeId;
-    const className = `${desktop ? "text-page-title min-h-0 px-0" : "text-supporting-title min-h-(--size-control-min) px-xs"} flex shrink-0 items-center ${isActive ? (desktop ? "ps-l text-white" : "text-white") : "text-gray"}`;
+    const mobileTextClassName = isActive ? mobileActiveTextClassName : "text-supporting-title";
+    const className = `${desktop ? "text-page-title min-h-0 px-0" : `${mobileTextClassName} min-h-(--size-control-min) px-xs`} flex shrink-0 items-center ${isActive ? (desktop ? "ps-l text-white" : "text-white") : "text-gray"}`;
     return (
       <li key={item.id} className="flex shrink-0 items-center gap-m">
         {!desktop && index > 0 && (
