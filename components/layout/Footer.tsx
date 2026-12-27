@@ -7,30 +7,32 @@ import FooterDotMatrix from './FooterDotMatrix';
 type FooterLink = { label: string; href: string; external?: boolean; arrow?: boolean };
 type FooterColumn = { title: string; links: FooterLink[] };
 
-// TODO：替換成實際社群網址與信箱
+// TODO：替換成實際社群網址
 const SOCIAL = {
   instagram: 'https://www.instagram.com/',
   threads: 'https://www.threads.net/',
   facebook: 'https://www.facebook.com/',
-  email: 'mailto:hello@example.com',
 };
 
-const EXHIBITION_INFO = ['展覽期間｜2027 年 5 月 21 日至 24 日', '開放時間｜每日 10:00 - 17:00，假日至 18:00'];
+// 展覽資訊：標籤｜內容
+const EXHIBITION_INFO = [
+  { label: '展覽期間', value: '2027 年 5 月 21 日至 24 日' },
+  { label: '開放時間', value: '每日 10:00 - 17:00，假日至 18:00' },
+];
 
-// TODO：href 請依實際路由調整
+// 依設計圖的欄位順序與內容。TODO：href 請依實際路由調整
 const COLUMNS: FooterColumn[] = [
+  
+  {
+    title: '系列作品',
+    links: [{ label: '3D 展場', href: '/works#venue' }],
+  },
   {
     title: '展覽資訊',
     links: [
-      { label: '策展理念', href: '/exhibition#concept' },
       { label: '展覽資訊', href: '/exhibition#info' },
       { label: '交通資訊', href: '/exhibition#transport' },
-      { label: '展場平面圖', href: '/exhibition#floor-plan' },
     ],
-  },
-  {
-    title: '系列作品',
-    links: [{ label: '作品總覽', href: '/works' }],
   },
   {
     title: '關於我們',
@@ -43,8 +45,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: '贊助夥伴',
     links: [
-      { label: 'FB / IG / Threads', href: SOCIAL.instagram, external: true },
-      { label: 'Gmail', href: SOCIAL.email, external: true },
+      { label: '贊助夥伴', href: '/sponsor' },
       { label: '支持我們', href: SUPPORT_HREF, external: true, arrow: true },
     ],
   },
@@ -57,90 +58,85 @@ const SOCIAL_ICONS = [
   { label: 'Facebook', href: SOCIAL.facebook, src: '/icons/facebook.svg' },
 ];
 
-/** 站外連結開新分頁；mailto 不需要 */
-function externalProps(href: string) {
-  return href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' };
-}
+const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 /**
  * Footer 頁尾
- * - 桌機（≥ 1024px）：展覽資訊、全站連結、聯絡方式
- * - 窄版（< 1024px）：直排展覽資訊、聯絡方式、支持連結
- * - 手機版設計待定，目前與平板共用窄版
+ * - 桌機（≥ 1024px）：左側展覽資訊與社群圖示，右側四欄全站連結，最底部點陣字標
+ * - 窄版（< 1024px）：展覽資訊與社群圖示在上，四欄連結兩欄並排在下（手機版設計待定）
  *
- * Token 對照
- * - 左右留白 layout/page-inset → page-container
- * - 主要資訊群組間距 spacing/xl → gap-xl
- * - 群組標題與內容間距、窄版上下內距 spacing/l → gap-l、py-l
- * - 窄版展覽資訊行間距 spacing/m → gap-m
- * - 短連結間距 spacing/xs → gap-xs
- * - 桌機下內距 spacing/3xl → lg:pb-3xl
- * - 文字顏色 color/white → text-white
- * - 輔助文字字級 font-size/supporting（Text 2）→ text-supporting
- * - Footer 小標題（Title 4）→ text-supporting-title
+ * Figma Footer frame（Auto layout）
+ * - flex-direction: column; align-items: flex-start → flex flex-col items-start
+ * - padding 36px 40px 0px → 上 lg:pt-3xl（global.css 的 3xl = 36px）、左右 page-container、下 0
+ * - gap: 24px → gap-xl
+ * - background: #0A0A0A → bg-background
+ * - isolation: isolate → isolate
+ *
+ * 左欄（依設計圖量測）
+ * - 展覽名稱 → Title 1（text-page-title）
+ * - 新一代設計展 → Title 3（text-subheading），與下方展覽資訊相距 spacing/s
+ * - 展覽資訊 → Text 2（text-supporting），行間距 spacing/m，標籤與內容以 1px 分隔線隔開
+ * - 名稱、資訊、社群圖示三組之間 spacing/xl；社群圖示間距 spacing/l
+ *
+ * 右側四欄
+ * - 欄標題 Title 4（text-supporting-title），標題與連結間距 spacing/l，連結間距 spacing/xs
+ * - 欄位順序：展覽資訊、系列作品、關於我們、贊助夥伴
+ * - 欄距 spacing/xl；欄寬最寬 140px（比設計圖 180px 收近），視窗較窄時縮到內容寬度
+ * - 連結 hover 時變 color/brand-secondary（#AAED40），與 Header 一致
+ * - 左欄最少保留內容寬度，桌機時展覽期間、開放時間不換行；手機可換行，避免超出畫面
  */
 export default function Footer() {
   return (
-    <footer className="text-white">
-      {/* 桌機欄寬沒有 token，依 UI 圖量測：右側四欄各 200px */}
-      <div className="page-container flex flex-col gap-xl py-l lg:grid lg:grid-cols-[1fr_repeat(4,minmax(0,200px))] lg:pb-3xl">
-        {/* 展覽資訊 + 聯絡方式 */}
-        <section aria-label="展覽資訊" className="flex flex-col gap-xl">
-          {/* 展覽名稱*/}
-          <p className="text-supporting-title">
-            政大數位內容第十八屆畢展
-            <br />
-            <br />
-            2027 第 46 屆新一代設計展
-          </p>
+    <footer className="isolate flex flex-col items-start gap-xl bg-background pt-l text-white lg:pt-3xl">
+      {/*
+        資訊區疊在點陣字標上方（relative z-10）。
+        外框本身不攔截滑鼠（pointer-events-none），只有文字區塊可點，
+        點陣字標在空白處仍能感應滑鼠與點擊。
+      */}
+      <div className="page-container pointer-events-none relative z-10 grid grid-cols-2 gap-xl lg:grid-cols-[minmax(max-content,1fr)_repeat(4,minmax(max-content,140px))]">
+        {/* 左欄：展覽名稱、展覽資訊、社群圖示 */}
+        <section aria-label="展覽資訊" className="pointer-events-auto col-span-2 flex flex-col gap-xl lg:col-span-1">
+          <p className="text-page-title">政大數位內容第十八屆畢展</p>
 
-          <ul className="flex flex-col gap-m">
-            {EXHIBITION_INFO.map((line) => (
-              <li key={line} className="text-supporting">
-                {line}
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-s">
+            <p className="text-subheading">2027 第 46 屆新一代設計展</p>
+            <dl className="flex flex-col gap-m">
+              {EXHIBITION_INFO.map(({ label, value }) => (
+                <div key={label} className="text-supporting flex items-start lg:whitespace-nowrap">
+                  <dt className="shrink-0">{label}</dt>
+                  {/* 分隔線對齊第一行文字（行高 1.5em、線高 1em） */}
+                  <span aria-hidden="true" className="mx-s mt-[0.25em] h-[1em] w-(--stroke-control) shrink-0 bg-white" />
+                  <dd className="min-w-0">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <ul className="flex items-center gap-l">
             {SOCIAL_ICONS.map((s) => (
               <li key={s.label}>
-                <a href={s.href} aria-label={s.label} className="inline-flex" {...externalProps(s.href)}>
+                <a href={s.href} aria-label={s.label} className="inline-flex" {...EXTERNAL}>
                   <Image src={s.src} alt="" width={32} height={32} />
                 </a>
               </li>
             ))}
           </ul>
-
-          {/* 支持連結：僅窄版 */}
-          <a
-            href={SUPPORT_HREF}
-            className="text-supporting inline-flex w-fit items-center gap-xs lg:hidden"
-            {...externalProps(SUPPORT_HREF)}
-          >
-            支持我們
-            <ArrowUpRight size={ICON_SIZE} aria-hidden="true" className="shrink-0" />
-          </a>
         </section>
 
-        {/* 全站連結：僅桌機 */}
+        {/* 四欄連結：手機與平板兩欄並排，桌機四欄靠右 */}
         {COLUMNS.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="hidden flex-col gap-l lg:flex">
+          <nav key={col.title} aria-label={col.title} className="pointer-events-auto flex flex-col gap-l self-start">
             <h2 className="text-supporting-title">{col.title}</h2>
             <ul className="flex flex-col gap-xs">
               {col.links.map((link) => (
                 <li key={link.label}>
                   {link.external ? (
-                    <a
-                      href={link.href}
-                      className="text-supporting inline-flex items-center gap-xs"
-                      {...externalProps(link.href)}
-                    >
+                    <a href={link.href} className="text-supporting inline-flex items-center gap-xs hover:text-brand-secondary" {...EXTERNAL}>
                       {link.label}
                       {link.arrow && <ArrowUpRight size={ICON_SIZE} aria-hidden="true" className="shrink-0" />}
                     </a>
                   ) : (
-                    <Link href={link.href} className="text-supporting">
+                    <Link href={link.href} className="text-supporting hover:text-brand-secondary">
                       {link.label}
                     </Link>
                   )}
@@ -151,8 +147,14 @@ export default function Footer() {
         ))}
       </div>
 
-      {/* 最底部點陣字標：滿版寬度，不套左右留白 */}
-      <FooterDotMatrix />
+      {/*
+        最底部點陣字標：滿版寬度、不套左右留白，下內距 0。
+        桌機依設計圖往上疊進資訊區：在 1436px 畫框量得重疊約 93px（約畫框寬的 6.5%），
+        用百分比讓重疊量跟著點陣一起縮放，最多 93px。
+      */}
+      <div className="relative z-0 w-full lg:-mt-[min(6.5%,93px)]">
+        <FooterDotMatrix />
+      </div>
     </footer>
   );
 }

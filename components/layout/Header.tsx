@@ -4,8 +4,8 @@ import { useEffect, useId, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu } from 'lucide-react';
 import { ICON_SIZE, NAV_ITEMS, SUPPORT_HREF } from './site-config';
+import { ArrowUpRight } from 'lucide-react';
 
 type HeaderProps = {
   overlay?: boolean;
@@ -32,7 +32,11 @@ export default function Header({ overlay }: HeaderProps) {
   const isCurrent = (href: string) => (pathname.startsWith(href) ? 'page' : undefined);
 
   return (
-    <header className={`${isOverlay ? 'absolute inset-x-0 top-0' : 'relative'} z-50 text-white`}>
+    <header
+  className={`${isOverlay ? 'absolute inset-x-0 top-0' : 'relative'} z-50 text-white ${
+    open ? 'bg-background lg:bg-transparent' : ''
+  }`}
+>
       <div className="page-container flex items-center justify-between py-m lg:grid lg:grid-cols-[1fr_auto_1fr] lg:py-xl">
         <Link href="/" aria-label="interface 首頁" className="group inline-flex shrink-0 lg:justify-self-start lg:px-m">
           {/* 白色底圖持續顯示；hover 與鍵盤聚焦時疊上亮綠圖層 */}
@@ -79,12 +83,29 @@ export default function Header({ overlay }: HeaderProps) {
           onClick={() => setOpen((v) => !v)}
           className="inline-flex min-h-(--size-control-min) min-w-(--size-control-min) items-center justify-center text-white lg:hidden"
         >
-          <Menu size={ICON_SIZE} aria-hidden="true" />
+          {/* 兩條線；展開時旋轉成 X */}
+<span aria-hidden="true" className="relative block size-6">
+  <span
+    className={`absolute top-1/2 left-0 -mt-px h-0.5 w-6 bg-current transition-transform duration-200 motion-reduce:transition-none ${
+      open ? 'translate-y-0 rotate-45' : '-translate-y-1'
+    }`}
+  />
+  <span
+    className={`absolute top-1/2 left-0 -mt-px h-0.5 w-6 bg-current transition-transform duration-200 motion-reduce:transition-none ${
+      open ? 'translate-y-0 -rotate-45' : 'translate-y-1'
+    }`}
+  />
+</span>
         </button>
       </div>
 
       {/* 平板 / 手機展開選單（TODO：展開樣式待平板 / 手機 UI 圖確認） */}
-      <nav id={menuId} aria-label="主導覽" hidden={!open} className="absolute inset-x-0 top-full bg-background lg:hidden">
+      <nav
+  id={menuId}
+  aria-label="主導覽"
+  hidden={!open}
+  className="absolute inset-x-0 top-full bg-background after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4xl after:bg-linear-to-b after:from-background after:to-transparent lg:hidden"
+>
         <ul className="page-container flex flex-col pb-m">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
