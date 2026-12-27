@@ -68,7 +68,7 @@ export function Navigation({
         ) : (
           <button
             type="button"
-            className={`${className} text-left`}
+            className={`${className} text-left cursor-pointer`}
             aria-pressed={isActive}
             onClick={() => onSelect?.(item.id)}
           >
