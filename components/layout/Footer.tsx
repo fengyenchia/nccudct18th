@@ -23,15 +23,15 @@ const EXHIBITION_INFO = [
 // 依設計圖的欄位順序與內容。TODO：href 請依實際路由調整
 const COLUMNS: FooterColumn[] = [
   {
+    title: '系列作品',
+    links: [{ label: '3D 展場', href: '/works#venue' }],
+  },
+  {
     title: '展覽資訊',
     links: [
       { label: '展覽資訊', href: '/info#info' },
       { label: '交通資訊', href: '/info#transport' },
     ],
-  },
-  {
-    title: '系列作品',
-    links: [{ label: '3D 展場', href: '/works#venue' }],
   },
   {
     title: '關於我們',
