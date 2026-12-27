@@ -177,7 +177,7 @@ export default function FooterDotMatrix() {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (pathname === '/') {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
